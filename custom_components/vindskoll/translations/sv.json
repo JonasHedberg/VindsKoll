@@ -1,0 +1,68 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "VindsKoll",
+        "description": "Välj sex befintliga sensorer. Om du har en yttemperaturgivare på råsponten väljer du den också. Alla värden bearbetas lokalt.",
+        "data": {
+          "outdoor_temperature": "Utomhus – temperatur",
+          "outdoor_humidity": "Utomhus – relativ luftfuktighet",
+          "attic_temperature": "Vind – temperatur",
+          "attic_humidity": "Vind – relativ luftfuktighet",
+          "indoor_temperature": "Bostad – temperatur",
+          "indoor_humidity": "Bostad – relativ luftfuktighet",
+          "surface_temperature": "Råspont – yttemperatur (valfri)",
+          "surface_offset": "Antagen skillnad mellan luft och råspont (0 = luft som proxy)",
+          "max_age": "Maximal ålder på givarvärde",
+          "material": "Materialets mögelkänslighet (ASHRAE 160)",
+          "tolerance_attic_temperature": "Vindsluft: temperaturtolerans ±°C",
+          "tolerance_attic_humidity": "Vindsluft: RF-tolerans ±procentenheter",
+          "tolerance_surface_temperature": "Råspont: temperaturtolerans ±°C"
+        },
+        "data_description": {
+          "surface_offset": "Endast scenario utan separat ytgivare. Ingen uppskattad offset är vetenskapligt fastställd för din vind.",
+          "max_age": "Givare äldre än denna tid behandlas som otillgängliga.",
+          "material": "Obehandlat trä: välj Mycket känslig. Hyvlat trä: Känslig.",
+          "tolerance_attic_temperature": "Ange tillverkarens absoluta noggrannhet. 0 = okänd. Intervall visas endast med separat ytgivare och alla tre toleranser.",
+          "tolerance_attic_humidity": "Ange tillverkarens absoluta noggrannhet. 0 = okänd. Intervall visas endast med separat ytgivare och alla tre toleranser.",
+          "tolerance_surface_temperature": "Ange tillverkarens absoluta noggrannhet. 0 = okänd. Intervall visas endast med separat ytgivare och alla tre toleranser."
+        }
+      },
+      "reconfigure": {
+        "title": "VindsKoll",
+        "description": "Välj sex befintliga sensorer. Om du har en yttemperaturgivare på råsponten väljer du den också. Alla värden bearbetas lokalt.",
+        "data": {
+          "outdoor_temperature": "Utomhus – temperatur",
+          "outdoor_humidity": "Utomhus – relativ luftfuktighet",
+          "attic_temperature": "Vind – temperatur",
+          "attic_humidity": "Vind – relativ luftfuktighet",
+          "indoor_temperature": "Bostad – temperatur",
+          "indoor_humidity": "Bostad – relativ luftfuktighet",
+          "surface_temperature": "Råspont – yttemperatur (valfri)",
+          "surface_offset": "Antagen skillnad mellan luft och råspont (0 = luft som proxy)",
+          "max_age": "Maximal ålder på givarvärde",
+          "material": "Materialets mögelkänslighet (ASHRAE 160)",
+          "tolerance_attic_temperature": "Vindsluft: temperaturtolerans ±°C",
+          "tolerance_attic_humidity": "Vindsluft: RF-tolerans ±procentenheter",
+          "tolerance_surface_temperature": "Råspont: temperaturtolerans ±°C"
+        },
+        "data_description": {
+          "surface_offset": "Endast scenario utan separat ytgivare. Ingen uppskattad offset är vetenskapligt fastställd för din vind.",
+          "max_age": "Givare äldre än denna tid behandlas som otillgängliga.",
+          "material": "Obehandlat trä: välj Mycket känslig. Hyvlat trä: Känslig.",
+          "tolerance_attic_temperature": "Ange tillverkarens absoluta noggrannhet. 0 = okänd. Intervall visas endast med separat ytgivare och alla tre toleranser.",
+          "tolerance_attic_humidity": "Ange tillverkarens absoluta noggrannhet. 0 = okänd. Intervall visas endast med separat ytgivare och alla tre toleranser.",
+          "tolerance_surface_temperature": "Ange tillverkarens absoluta noggrannhet. 0 = okänd. Intervall visas endast med separat ytgivare och alla tre toleranser."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Vinden är redan konfigurerad.",
+      "reconfigure_successful": "Inställningarna har uppdaterats."
+    },
+    "error": {
+      "incorrect_unit": "Fel enhet. Välj temperaturgivare för temperatur och en procentgivare för RF.",
+      "mixed_measurements": "En enhetslös sensor kan inte representera både temperatur och RF. Välj separata entiteter."
+    }
+  }
+}

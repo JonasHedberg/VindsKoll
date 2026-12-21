@@ -1,0 +1,47 @@
+# Anpassa entitets-ID efter Enheter och tjänster → VindsKoll → Entiteter.
+# Lägg till som ett manuellt Lovelace-kort (vertical-stack).
+type: vertical-stack
+cards:
+  - type: markdown
+    title: VindsKoll
+    content: >-
+      ## {{ states('sensor.vindskoll_status') }}
+
+      {{ state_attr('sensor.vindskoll_status', 'rekommendation') or 'Kontrollera statusentiteten.' }}
+  - type: entities
+    title: Viktigaste mätvärden
+    show_header_toggle: false
+    entities:
+      - entity: sensor.vindskoll_status
+      - entity: sensor.vindskoll_mogelindex_vtt
+      - entity: sensor.vindskoll_hogsta_mogelindex_vtt
+      - entity: sensor.vindskoll_rf_marginal_till_kritisk_niva
+      - entity: sensor.vindskoll_daggpunktsmarginal
+      - entity: sensor.vindskoll_timmar_med_tillvaxtvillkor_7_dagar
+      - entity: sensor.vindskoll_timmar_med_tillvaxtvillkor_30_dagar
+      - entity: sensor.vindskoll_givarkontroll
+      - entity: sensor.vindskoll_modellens_datatackning
+  - type: history-graph
+    title: Ytfukt och kritisk RF
+    hours_to_show: 48
+    entities:
+      - entity: sensor.vindskoll_raspont_luftfuktighet
+        name: Råspont RF
+      - entity: sensor.vindskoll_kritisk_rf_vtt
+        name: Kritisk RF (VTT)
+  - type: history-graph
+    title: Simulerat mögelindex
+    hours_to_show: 168
+    entities:
+      - entity: sensor.vindskoll_mogelindex_vtt
+  - type: entities
+    title: Diagnostik
+    entities:
+      - entity: binary_sensor.vindskoll_mogelindex_over_3
+      - entity: binary_sensor.vindskoll_tillvaxtforhallanden_vtt
+      - entity: binary_sensor.vindskoll_kondens_eller_frostrisk
+      - entity: sensor.vindskoll_raspont_temperatur
+      - entity: sensor.vindskoll_vind_absolut_luftfuktighet
+      - entity: sensor.vindskoll_fukttillskott_vind_mot_ute
+      - entity: sensor.vindskoll_datatackning_30_dagar
+      - entity: sensor.vindskoll_historikimport

@@ -1,0 +1,3 @@
+DOMAIN = "vindskoll"
+DEFAULT_OFFSET = 0.0
+DEFAULT_MAX_AGE = 12.0

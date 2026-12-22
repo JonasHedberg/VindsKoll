@@ -7,11 +7,14 @@ from .const import DOMAIN, DEFAULT_OFFSET, DEFAULT_MAX_AGE
 from .model import KEYS, MATERIALS, sensor_role_errors
 
 
+TEMPERATURE_SELECTOR = selector.EntitySelectorConfig(domain="sensor", device_class="temperature")
+HUMIDITY_SELECTOR = selector.EntitySelectorConfig(domain="sensor", device_class="humidity")
+
+
 def schema():
     fields = {vol.Required(key): selector.EntitySelector(
-        selector.EntitySelectorConfig(domain="sensor")) for key in KEYS}
-    fields[vol.Optional("surface_temperature")] = selector.EntitySelector(
-        selector.EntitySelectorConfig(domain="sensor"))
+        TEMPERATURE_SELECTOR if key.endswith("temperature") else HUMIDITY_SELECTOR) for key in KEYS}
+    fields[vol.Optional("surface_temperature")] = selector.EntitySelector(TEMPERATURE_SELECTOR)
     fields[vol.Required("surface_offset", default=DEFAULT_OFFSET)] = selector.NumberSelector(
         selector.NumberSelectorConfig(min=0, max=15, step=0.5, mode=selector.NumberSelectorMode.BOX, unit_of_measurement="°C"))
     fields[vol.Required("max_age", default=DEFAULT_MAX_AGE)] = selector.NumberSelector(

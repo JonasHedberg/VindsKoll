@@ -121,7 +121,7 @@ Den rekommenderade huvudentiteten är **VindsKoll Status** (normalt `sensor.vind
 | **Kontrollera snarast** | `urgent` | Beräknad mättnad vid ytan (kondens/frost möjlig) eller aktuellt mögelindex M > 3. |
 | **Utred** | `investigate` | Aktuellt M ≥ 1 eller historiskt högsta M > 3. |
 | **Bevaka** | `watch` | Aktuellt tillväxtvillkor, eller angivna givartoleranser medger tillväxt eller mättnad. |
-| **Otillräckliga data** | `incomplete` | Ytklimat/index saknas eller modelltidsserien har luckor och ingen högre varningssignal är aktiv. |
+| **Otillräckliga data** | `incomplete` | Ytklimat/index saknas, eller så har modelltidsserien luckor och datatäckningen är under 95 % de senaste 30 dygnen, och ingen högre varningssignal är aktiv. |
 | **Inga signaler (scenario)** | `clear_scenario` | Ingen varningssignal, men yttemperaturen är uppskattad. |
 | **Inga signaler** | `clear` | Ingen varningssignal i modellen och yttemperaturen är uppmätt. |
 
@@ -148,6 +148,8 @@ Ett positivt RF-marginalvärde garanterar inte att träytan är oskadad. Statuse
 Aktuella värden uppdateras normalt var femte minut. Historiken sparas som giltiga kvartobservationer och VTT-modellen räknas vid kompletta timmar. Vid första start försöker integrationen importera upp till 365 dygn av tillgänglig Recorder-statistik, kompletterad med tillståndshistorik för de senaste sju dygnen.
 
 Importerade timmedel är approximationer och kan missa kortvariga extrema förhållanden. Modellindex startar från 0 vid den första användbara timmen; ett hus kan redan ha tidigare påväxt. Dataluckor redovisas och behandlas inte som torra perioder.
+
+Enstaka eller äldre luckor påverkar inte statusen. Den blir **Otillräckliga data** först när mindre än 95 % av de senaste 30 dygnen har mätvärden, eller av tiden sedan modellstart om den är kortare. Gränsen är en praktisk avvägning och kommer inte från ASHRAE 160. Alla saknade timmar sedan modellstart syns i statusens attribut.
 
 Datatäckningen för 24 h, 7 och 30 dagar avser observationer i respektive rullande tidsfönster. Modellens datatäckning avser giltiga timmar sedan modellstart. 100 % datatäckning innebär inte att givarna är korrekt placerade, kalibrerade eller att alla utomhus- och bostadsvärden finns tillgängliga.
 

@@ -18,6 +18,9 @@ STATUS_ICONS = {
     "clear": "mdi:shield-check-outline",
 }
 
+# Practical limit, not from ASHRAE: below this recent coverage (%), gaps matter.
+MIN_RECENT_COVERAGE = 95.0
+
 TOLERANCE_KEYS = (
     "tolerance_attic_temperature",
     "tolerance_attic_humidity",
@@ -76,7 +79,10 @@ def operational_status(data: Mapping[str, Any], bounds: Mapping[str, Any] | None
     """Priority-ordered monitoring actions, deliberately separate from VTT equations."""
     index, peak = data.get("mold_index"), data.get("peak_mold_index")
     valid_surface = data.get("surface_rh") is not None and data.get("surface_temperature") is not None
-    incomplete = not valid_surface or index is None or data.get("missing_hours", 0) > 0
+    # Old or few missing hours are shown in the attributes, but do not decide the status.
+    recent = data.get("recent_coverage")
+    significant_gaps = data.get("missing_hours", 0) > 0 and (recent is None or recent < MIN_RECENT_COVERAGE)
+    incomplete = not valid_surface or index is None or significant_gaps
     scenario = data.get("surface_source") != "measured"
     reasons = []
     # Strong signals never hidden by a missing comparison sensor or incomplete history.

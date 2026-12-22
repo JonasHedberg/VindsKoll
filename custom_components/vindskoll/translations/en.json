@@ -64,5 +64,727 @@
       "incorrect_unit": "Wrong unit: select temperature or percentage humidity as appropriate.",
       "mixed_measurements": "A unitless sensor cannot represent temperature and RH; use separate entities."
     }
+  },
+  "selector": {
+    "material": {
+      "options": {
+        "very_sensitive": "Very sensitive (untreated wood)",
+        "sensitive": "Sensitive (planed wood)",
+        "medium_resistant": "Medium resistant",
+        "resistant": "Resistant"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "condensation": {
+        "name": "Condensation or frost risk"
+      },
+      "favorable": {
+        "name": "Growth conditions VTT"
+      },
+      "criterion_exceeded": {
+        "name": "Mould index above 3"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "urgent": "Inspect promptly",
+          "investigate": "Investigate",
+          "watch": "Watch",
+          "incomplete": "Insufficient data",
+          "clear_scenario": "No signals (scenario)",
+          "clear": "No signals"
+        },
+        "state_attributes": {
+          "recommendation": {
+            "name": "Recommendation"
+          },
+          "reasons": {
+            "name": "Reasons"
+          },
+          "reason_codes": {
+            "name": "Reason codes"
+          },
+          "mold_index": {
+            "name": "Mould index VTT"
+          },
+          "peak_mold_index": {
+            "name": "Peak mould index VTT"
+          },
+          "critical_rh": {
+            "name": "Critical RH"
+          },
+          "surface_rh": {
+            "name": "Roof sheathing RH"
+          },
+          "rh_margin": {
+            "name": "RH margin (percentage points)"
+          },
+          "dew_margin": {
+            "name": "Dew/frost margin (°C)"
+          },
+          "favorable_hours_7d": {
+            "name": "Hours with growth conditions 7 days"
+          },
+          "favorable_hours_30d": {
+            "name": "Hours with growth conditions 30 days"
+          },
+          "model_coverage": {
+            "name": "Model data coverage (%)"
+          },
+          "valid_hours": {
+            "name": "Valid model hours"
+          },
+          "missing_hours": {
+            "name": "Missing model hours"
+          },
+          "surface_source": {
+            "name": "Roof sheathing temperature source",
+            "state": {
+              "measured": "Measured",
+              "estimated": "Estimated"
+            }
+          },
+          "surface_offset": {
+            "name": "Assumed temperature difference (°C)"
+          },
+          "material": {
+            "name": "Material class",
+            "state": {
+              "very_sensitive": "Very sensitive (untreated wood)",
+              "sensitive": "Sensitive (planed wood)",
+              "medium_resistant": "Medium resistant",
+              "resistant": "Resistant"
+            }
+          },
+          "uncertainty_bounds": {
+            "name": "Tolerance bounds"
+          },
+          "unavailable_inputs": {
+            "name": "Missing or outdated sensors"
+          },
+          "model": {
+            "name": "Model"
+          }
+        }
+      },
+      "input_status": {
+        "name": "Sensor check",
+        "state": {
+          "ok": "All source sensors OK",
+          "deviation": "Readings need attention"
+        },
+        "state_attributes": {
+          "inputs": {
+            "name": "Source sensors"
+          },
+          "deviation_count": {
+            "name": "Number of deviating readings"
+          },
+          "unavailable_inputs": {
+            "name": "Missing or outdated sensors"
+          }
+        }
+      },
+      "risk": {
+        "name": "Risk assessment",
+        "state": {
+          "index_above_3": "Index above 3",
+          "condensation_or_frost": "Condensation or frost risk",
+          "growth_conditions": "Growth conditions",
+          "modelled_growth": "Modelled microbial growth",
+          "incomplete": "Incomplete assessment",
+          "no_growth_conditions": "No growth conditions right now"
+        },
+        "state_attributes": {
+          "reasons": {
+            "name": "Reasons"
+          },
+          "reason_codes": {
+            "name": "Reason codes"
+          },
+          "model": {
+            "name": "Model"
+          },
+          "material": {
+            "name": "Material class",
+            "state": {
+              "very_sensitive": "Very sensitive (untreated wood)",
+              "sensitive": "Sensitive (planed wood)",
+              "medium_resistant": "Medium resistant",
+              "resistant": "Resistant"
+            }
+          },
+          "k3": {
+            "name": "k3"
+          },
+          "model_start_utc": {
+            "name": "Model start (UTC)"
+          },
+          "initial_index": {
+            "name": "Initial index"
+          },
+          "valid_hours": {
+            "name": "Valid model hours"
+          },
+          "missing_hours": {
+            "name": "Missing model hours"
+          },
+          "model_coverage": {
+            "name": "Model data coverage (%)"
+          },
+          "statistics_hours": {
+            "name": "Hours from imported hourly means"
+          },
+          "state_history_hours": {
+            "name": "Hours from state history"
+          },
+          "live_hours": {
+            "name": "Hours from own readings"
+          },
+          "surface_source": {
+            "name": "Roof sheathing temperature source",
+            "state": {
+              "measured": "Measured",
+              "estimated": "Estimated"
+            }
+          },
+          "surface_offset": {
+            "name": "Assumed temperature difference (°C)"
+          },
+          "reused_inputs": {
+            "name": "Reused sensors"
+          },
+          "unavailable_inputs": {
+            "name": "Missing or outdated sensors"
+          },
+          "history_status": {
+            "name": "History import",
+            "state": {
+              "statistics_and_states": "Hourly means and state history",
+              "statistics": "Hourly means",
+              "states": "State history",
+              "nothing_new": "No new history",
+              "recorder_missing": "Recorder missing; collecting own history",
+              "failed": "Import failed; collecting own history"
+            }
+          },
+          "criterion": {
+            "name": "Criterion"
+          }
+        }
+      },
+      "mold_index": {
+        "name": "Mould index VTT",
+        "state_attributes": {
+          "reasons": {
+            "name": "Reasons"
+          },
+          "reason_codes": {
+            "name": "Reason codes"
+          },
+          "model": {
+            "name": "Model"
+          },
+          "material": {
+            "name": "Material class",
+            "state": {
+              "very_sensitive": "Very sensitive (untreated wood)",
+              "sensitive": "Sensitive (planed wood)",
+              "medium_resistant": "Medium resistant",
+              "resistant": "Resistant"
+            }
+          },
+          "k3": {
+            "name": "k3"
+          },
+          "model_start_utc": {
+            "name": "Model start (UTC)"
+          },
+          "initial_index": {
+            "name": "Initial index"
+          },
+          "valid_hours": {
+            "name": "Valid model hours"
+          },
+          "missing_hours": {
+            "name": "Missing model hours"
+          },
+          "model_coverage": {
+            "name": "Model data coverage (%)"
+          },
+          "statistics_hours": {
+            "name": "Hours from imported hourly means"
+          },
+          "state_history_hours": {
+            "name": "Hours from state history"
+          },
+          "live_hours": {
+            "name": "Hours from own readings"
+          },
+          "surface_source": {
+            "name": "Roof sheathing temperature source",
+            "state": {
+              "measured": "Measured",
+              "estimated": "Estimated"
+            }
+          },
+          "surface_offset": {
+            "name": "Assumed temperature difference (°C)"
+          },
+          "reused_inputs": {
+            "name": "Reused sensors"
+          },
+          "unavailable_inputs": {
+            "name": "Missing or outdated sensors"
+          },
+          "history_status": {
+            "name": "History import",
+            "state": {
+              "statistics_and_states": "Hourly means and state history",
+              "statistics": "Hourly means",
+              "states": "State history",
+              "nothing_new": "No new history",
+              "recorder_missing": "Recorder missing; collecting own history",
+              "failed": "Import failed; collecting own history"
+            }
+          },
+          "criterion": {
+            "name": "Criterion"
+          }
+        }
+      },
+      "peak_mold_index": {
+        "name": "Peak mould index VTT",
+        "state_attributes": {
+          "reasons": {
+            "name": "Reasons"
+          },
+          "reason_codes": {
+            "name": "Reason codes"
+          },
+          "model": {
+            "name": "Model"
+          },
+          "material": {
+            "name": "Material class",
+            "state": {
+              "very_sensitive": "Very sensitive (untreated wood)",
+              "sensitive": "Sensitive (planed wood)",
+              "medium_resistant": "Medium resistant",
+              "resistant": "Resistant"
+            }
+          },
+          "k3": {
+            "name": "k3"
+          },
+          "model_start_utc": {
+            "name": "Model start (UTC)"
+          },
+          "initial_index": {
+            "name": "Initial index"
+          },
+          "valid_hours": {
+            "name": "Valid model hours"
+          },
+          "missing_hours": {
+            "name": "Missing model hours"
+          },
+          "model_coverage": {
+            "name": "Model data coverage (%)"
+          },
+          "statistics_hours": {
+            "name": "Hours from imported hourly means"
+          },
+          "state_history_hours": {
+            "name": "Hours from state history"
+          },
+          "live_hours": {
+            "name": "Hours from own readings"
+          },
+          "surface_source": {
+            "name": "Roof sheathing temperature source",
+            "state": {
+              "measured": "Measured",
+              "estimated": "Estimated"
+            }
+          },
+          "surface_offset": {
+            "name": "Assumed temperature difference (°C)"
+          },
+          "reused_inputs": {
+            "name": "Reused sensors"
+          },
+          "unavailable_inputs": {
+            "name": "Missing or outdated sensors"
+          },
+          "history_status": {
+            "name": "History import",
+            "state": {
+              "statistics_and_states": "Hourly means and state history",
+              "statistics": "Hourly means",
+              "states": "State history",
+              "nothing_new": "No new history",
+              "recorder_missing": "Recorder missing; collecting own history",
+              "failed": "Import failed; collecting own history"
+            }
+          },
+          "criterion": {
+            "name": "Criterion"
+          }
+        }
+      },
+      "critical_rh": {
+        "name": "Critical RH VTT",
+        "state_attributes": {
+          "surface_source": {
+            "name": "Roof sheathing temperature source",
+            "state": {
+              "measured": "Measured",
+              "estimated": "Estimated"
+            }
+          },
+          "surface_offset": {
+            "name": "Assumed temperature difference (°C)"
+          }
+        }
+      },
+      "rh_margin": {
+        "name": "RH margin to critical level",
+        "state_attributes": {
+          "surface_source": {
+            "name": "Roof sheathing temperature source",
+            "state": {
+              "measured": "Measured",
+              "estimated": "Estimated"
+            }
+          },
+          "surface_offset": {
+            "name": "Assumed temperature difference (°C)"
+          }
+        }
+      },
+      "model_coverage": {
+        "name": "Model data coverage"
+      },
+      "surface_temperature": {
+        "name": "Roof sheathing temperature",
+        "state_attributes": {
+          "surface_source": {
+            "name": "Roof sheathing temperature source",
+            "state": {
+              "measured": "Measured",
+              "estimated": "Estimated"
+            }
+          },
+          "surface_offset": {
+            "name": "Assumed temperature difference (°C)"
+          }
+        }
+      },
+      "surface_rh": {
+        "name": "Roof sheathing humidity",
+        "state_attributes": {
+          "surface_source": {
+            "name": "Roof sheathing temperature source",
+            "state": {
+              "measured": "Measured",
+              "estimated": "Estimated"
+            }
+          },
+          "surface_offset": {
+            "name": "Assumed temperature difference (°C)"
+          }
+        }
+      },
+      "dew_margin": {
+        "name": "Dew point margin",
+        "state_attributes": {
+          "surface_source": {
+            "name": "Roof sheathing temperature source",
+            "state": {
+              "measured": "Measured",
+              "estimated": "Estimated"
+            }
+          },
+          "surface_offset": {
+            "name": "Assumed temperature difference (°C)"
+          }
+        }
+      },
+      "moisture_excess": {
+        "name": "Moisture excess attic vs outdoors"
+      },
+      "outdoor_rh_at_attic_temperature": {
+        "name": "Outdoor air at attic temperature"
+      },
+      "indoor_rh_at_attic_temperature": {
+        "name": "Indoor air at attic temperature"
+      },
+      "history_status": {
+        "name": "History import",
+        "state": {
+          "statistics_and_states": "Hourly means and state history",
+          "statistics": "Hourly means",
+          "states": "State history",
+          "nothing_new": "No new history",
+          "recorder_missing": "Recorder missing; collecting own history",
+          "failed": "Import failed; collecting own history"
+        },
+        "state_attributes": {
+          "statistics_import": {
+            "name": "Hourly means",
+            "state": {
+              "imported": "Imported",
+              "no_match": "No matching hourly means",
+              "nothing_new": "No new readings",
+              "unavailable": "Unavailable"
+            }
+          },
+          "states_import": {
+            "name": "State history",
+            "state": {
+              "imported": "Imported",
+              "no_match": "No matching hourly means",
+              "nothing_new": "No new readings",
+              "unavailable": "Unavailable"
+            }
+          }
+        }
+      },
+      "outdoor_absolute_humidity": {
+        "name": "Outdoor absolute humidity"
+      },
+      "outdoor_dew_point": {
+        "name": "Outdoor dew point"
+      },
+      "attic_absolute_humidity": {
+        "name": "Attic absolute humidity"
+      },
+      "attic_dew_point": {
+        "name": "Attic dew point"
+      },
+      "indoor_absolute_humidity": {
+        "name": "Indoor absolute humidity"
+      },
+      "indoor_dew_point": {
+        "name": "Indoor dew point"
+      },
+      "coverage_1d": {
+        "name": "Data coverage 24 h",
+        "state_attributes": {
+          "coverage": {
+            "name": "Data coverage (%)"
+          },
+          "observed_hours": {
+            "name": "Observed hours"
+          },
+          "statistics_hours": {
+            "name": "Hours from imported hourly means"
+          },
+          "state_history_hours": {
+            "name": "Hours from state history"
+          },
+          "live_hours": {
+            "name": "Hours from own readings"
+          }
+        }
+      },
+      "favorable_hours_1d": {
+        "name": "Hours with growth conditions 24 h",
+        "state_attributes": {
+          "coverage": {
+            "name": "Data coverage (%)"
+          },
+          "observed_hours": {
+            "name": "Observed hours"
+          },
+          "statistics_hours": {
+            "name": "Hours from imported hourly means"
+          },
+          "state_history_hours": {
+            "name": "Hours from state history"
+          },
+          "live_hours": {
+            "name": "Hours from own readings"
+          }
+        }
+      },
+      "saturated_hours_1d": {
+        "name": "Saturated surface 24 h",
+        "state_attributes": {
+          "coverage": {
+            "name": "Data coverage (%)"
+          },
+          "observed_hours": {
+            "name": "Observed hours"
+          },
+          "statistics_hours": {
+            "name": "Hours from imported hourly means"
+          },
+          "state_history_hours": {
+            "name": "Hours from state history"
+          },
+          "live_hours": {
+            "name": "Hours from own readings"
+          }
+        }
+      },
+      "coverage_7d": {
+        "name": "Data coverage 7 days",
+        "state_attributes": {
+          "coverage": {
+            "name": "Data coverage (%)"
+          },
+          "observed_hours": {
+            "name": "Observed hours"
+          },
+          "statistics_hours": {
+            "name": "Hours from imported hourly means"
+          },
+          "state_history_hours": {
+            "name": "Hours from state history"
+          },
+          "live_hours": {
+            "name": "Hours from own readings"
+          }
+        }
+      },
+      "favorable_hours_7d": {
+        "name": "Hours with growth conditions 7 days",
+        "state_attributes": {
+          "coverage": {
+            "name": "Data coverage (%)"
+          },
+          "observed_hours": {
+            "name": "Observed hours"
+          },
+          "statistics_hours": {
+            "name": "Hours from imported hourly means"
+          },
+          "state_history_hours": {
+            "name": "Hours from state history"
+          },
+          "live_hours": {
+            "name": "Hours from own readings"
+          }
+        }
+      },
+      "saturated_hours_7d": {
+        "name": "Saturated surface 7 days",
+        "state_attributes": {
+          "coverage": {
+            "name": "Data coverage (%)"
+          },
+          "observed_hours": {
+            "name": "Observed hours"
+          },
+          "statistics_hours": {
+            "name": "Hours from imported hourly means"
+          },
+          "state_history_hours": {
+            "name": "Hours from state history"
+          },
+          "live_hours": {
+            "name": "Hours from own readings"
+          }
+        }
+      },
+      "coverage_30d": {
+        "name": "Data coverage 30 days",
+        "state_attributes": {
+          "coverage": {
+            "name": "Data coverage (%)"
+          },
+          "observed_hours": {
+            "name": "Observed hours"
+          },
+          "statistics_hours": {
+            "name": "Hours from imported hourly means"
+          },
+          "state_history_hours": {
+            "name": "Hours from state history"
+          },
+          "live_hours": {
+            "name": "Hours from own readings"
+          }
+        }
+      },
+      "favorable_hours_30d": {
+        "name": "Hours with growth conditions 30 days",
+        "state_attributes": {
+          "coverage": {
+            "name": "Data coverage (%)"
+          },
+          "observed_hours": {
+            "name": "Observed hours"
+          },
+          "statistics_hours": {
+            "name": "Hours from imported hourly means"
+          },
+          "state_history_hours": {
+            "name": "Hours from state history"
+          },
+          "live_hours": {
+            "name": "Hours from own readings"
+          }
+        }
+      },
+      "saturated_hours_30d": {
+        "name": "Saturated surface 30 days",
+        "state_attributes": {
+          "coverage": {
+            "name": "Data coverage (%)"
+          },
+          "observed_hours": {
+            "name": "Observed hours"
+          },
+          "statistics_hours": {
+            "name": "Hours from imported hourly means"
+          },
+          "state_history_hours": {
+            "name": "Hours from state history"
+          },
+          "live_hours": {
+            "name": "Hours from own readings"
+          }
+        }
+      }
+    }
+  },
+  "common": {
+    "criterion": "M > 3 exceeds the design criterion; this is not an inspection diagnosis.",
+    "reason_index_above_criterion": "The current mould index exceeds the ASHRAE 160 design criterion (M > 3).",
+    "reason_saturation": "Calculated saturation at the surface: condensation or frost possible.",
+    "reason_above_critical_rh": "Surface RH is above the model's temperature-dependent critical RH.",
+    "reason_below_growth_conditions": "The current surface climate does not meet the model's growth conditions.",
+    "reason_surface_climate_missing": "The current surface climate is missing.",
+    "reason_incomplete_series": "Incomplete time series; the index only covers the modelled exposure.",
+    "reason_surface_assumed": "The surface temperature is an assumption, not measured on the roof sheathing.",
+    "reason_peak_above_criterion": "An earlier modelled index was above 3; a falling index does not rule out remaining growth.",
+    "reason_index_at_least_1": "The current model index has reached at least 1, the model's first microscopic level.",
+    "reason_tolerance_allows_growth": "The specified sensor tolerances allow for growth conditions.",
+    "reason_tolerance_allows_saturation": "The specified sensor tolerances allow for condensation or frost.",
+    "reason_data_missing": "Current surface moisture or a complete modelled time series is missing.",
+    "reason_clear_assumed_surface": "No risk signals in the assumed surface climate right now.",
+    "reason_clear_measured_surface": "None of the warning signals are indicated by the current values and the modelled time series.",
+    "reason_limited_basis": "The assessment has limited history or a missing surface climate.",
+    "reason_uncertainty_unknown": "Measurement uncertainty is not calculated; interpret small margins with caution.",
+    "reason_inputs_unavailable": "One or more source sensors are missing; see Sensor check. Outdoor/indoor values are compared separately.",
+    "reason_inputs_reused": "Source sensors are reused; comparisons may lack independent measuring points.",
+    "advice_urgent": "Inspect the roof sheathing promptly; if it is damp or signals recur, investigate the cause.",
+    "advice_investigate": "Inspect the surfaces and follow up on moisture sources, sensors and the model's assumptions.",
+    "advice_watch": "Follow the index, hours with growth conditions and readings; check the coldest roof sheathing if the signal recurs.",
+    "advice_incomplete": "Review the sensor check, history and model start; keep building on usable data.",
+    "advice_clear_scenario": "Keep measuring; use a separate surface sensor for a better assessment.",
+    "advice_clear": "Keep following the trend and inspect the attic regularly.",
+    "check_ok": "OK",
+    "check_missing": "The entity is missing",
+    "check_unavailable": "The sensor reports unknown or unavailable",
+    "check_too_old": "The reading is older than the configured maximum age",
+    "check_invalid": "Invalid number, unit or range"
   }
 }

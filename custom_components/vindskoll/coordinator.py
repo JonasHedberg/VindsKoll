@@ -8,6 +8,7 @@ from bisect import bisect_right
 from datetime import datetime, timedelta, timezone
 
 from homeassistant.helpers.storage import Store
+from homeassistant.helpers.translation import async_get_translations
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from homeassistant.util import dt as dt_util
 
@@ -20,6 +21,18 @@ from .model import (
 )
 
 _LOGGER = logging.getLogger(__name__)
+
+HISTORY_STATES = ("statistics_and_states", "statistics", "states", "nothing_new",
+                  "recorder_missing", "failed")
+
+
+def history_state(statistics, states):
+    """Combine the outcome of the two recorder sources into one state."""
+    if statistics == states == "unavailable":
+        return "failed"
+    return {(True, True): "statistics_and_states", (True, False): "statistics",
+            (False, True): "states", (False, False): "nothing_new"}[
+                (statistics == "imported", states == "imported")]
 
 
 class VindsKollCoordinator(DataUpdateCoordinator):
@@ -39,7 +52,8 @@ class VindsKollCoordinator(DataUpdateCoordinator):
         self.signature = hashlib.sha256(json.dumps(signature, sort_keys=True).encode()).hexdigest()
         self.store = Store(hass, 1, f"{DOMAIN}.{entry.entry_id}")
         self.samples = {}
-        self.history_status = "Inte importerad"
+        self.history_status = "nothing_new"
+        self.history_details = {}
 
     def _storage_payload(self):
         return {"signature": self.signature, "samples": {str(k): v for k, v in self.samples.items()}, "model": self.model}
@@ -70,25 +84,26 @@ class VindsKollCoordinator(DataUpdateCoordinator):
         now = dt_util.utcnow()
         prune(self.samples, now.timestamp())
         if "recorder" not in self.hass.config.components:
-            self.history_status = "Recorder saknas; egen historik samlas."
+            self.history_status = "recorder_missing"
             return
         try:
             from homeassistant.components.recorder import get_instance
-            imported, status = await get_instance(self.hass).async_add_executor_job(
+            imported, details = await get_instance(self.hass).async_add_executor_job(
                 self._import_history, now, set(self.samples))
             for stamp, value in imported.items():
                 self.samples.setdefault(stamp, value)
-            self.history_status = status
+            self.history_details = details
+            self.history_status = history_state(**details)
         except Exception as exc:  # Recorder APIs may differ by HA release.
-            self.history_status = "Historikimport misslyckades; egen historik samlas."
-            _LOGGER.warning("VindsKoll kunde inte importera historik: %s", exc)
+            self.history_status = "failed"
+            _LOGGER.warning("Could not import history: %s", exc)
         advance_model(self.model, self.samples, now.timestamp(), self.material)
         prune(self.samples, now.timestamp())
 
     def _import_history(self, now, existing):
         """Read in recorder executor; cap requests, do not invent missing history."""
         result = {}
-        statuses = []
+        details = {"statistics": "no_match", "states": "nothing_new"}
         end_hour = int(now.timestamp() // 3600) * 3600
         days = INITIAL_HISTORY_DAYS if self.model["next_hour"] is None else DAYS
         if self.model["next_hour"] is not None:
@@ -115,10 +130,11 @@ class VindsKollCoordinator(DataUpdateCoordinator):
                             hourly[key][int(timestamp)] = value
                 result = import_hourly(hourly, self.model_keys, start_hour, end_hour,
                                        self.offset, self.measured)
-                statuses.append("timmedel" if result else "inga matchande timmedel")
+                if result:
+                    details["statistics"] = "imported"
             except Exception as exc:
-                _LOGGER.debug("VindsKoll timstatistik: %s", exc)
-                statuses.append("timmedel ej tillgängliga")
+                _LOGGER.debug("Hourly statistics: %s", exc)
+                details["statistics"] = "unavailable"
         # Prefer actual quarter-hour snapshots in the recent window over hourly averages.
         # Limit the fallback query to 7 days, not the entire database.
         raw_start = slot(now.timestamp()) - 7 * 86400
@@ -152,11 +168,12 @@ class VindsKollCoordinator(DataUpdateCoordinator):
                     if (sample := sample_from(climate(values, self.offset, self.measured), "history")) is not None:
                         result[stamp] = sample
                         raw_count += 1
-                statuses.append("tillståndshistorik" if raw_count else "inga extra historikpunkter")
+                if raw_count:
+                    details["states"] = "imported"
             except Exception as exc:
-                _LOGGER.debug("VindsKoll tillståndshistorik: %s", exc)
-                statuses.append("tillståndshistorik ej tillgänglig")
-        return result, "; ".join(statuses) or "Lokal sparad historik"
+                _LOGGER.debug("State history: %s", exc)
+                details["states"] = "unavailable"
+        return result, details
 
     def _read_live(self, now):
         values, unavailable, diagnostics = {}, [], {}
@@ -164,7 +181,7 @@ class VindsKollCoordinator(DataUpdateCoordinator):
             entity_id = self.config[key]
             state = self.hass.states.get(entity_id)
             value = None
-            note = "Entitet saknas"
+            check = "missing"
             age = None
             unit = None
             if state is not None:
@@ -172,19 +189,34 @@ class VindsKollCoordinator(DataUpdateCoordinator):
                 age = (now - last).total_seconds()
                 unit = state.attributes.get("unit_of_measurement")
                 if state.state in ("unknown", "unavailable"):
-                    note = "Givaren rapporterar okänt/otillgängligt"
+                    check = "unavailable"
                 elif age > self.max_age:
-                    note = "Värdet är äldre än inställd maxålder"
+                    check = "too_old"
                 else:
                     value = normalize(state.state, unit, key in TEMPERATURE_KEYS)
-                    note = "OK" if value is not None else "Ogiltigt tal, enhet eller mätområde"
+                    check = "ok" if value is not None else "invalid"
             values[key] = value
-            diagnostics[key] = {"entitet": entity_id, "tillstånd": state.state if state else None,
-                                "enhet": unit, "ålder_h": round(age/3600,2) if age is not None else None,
-                                "kontroll": note}
+            diagnostics[key] = {"entity_id": entity_id, "state": state.state if state else None,
+                                "unit": unit, "age_h": round(age/3600,2) if age is not None else None,
+                                "check": check}
             if value is None:
                 unavailable.append(entity_id)
         return values, unavailable, diagnostics
+
+    async def _async_add_texts(self, data):
+        """Add explanations in the system language; codes stay language neutral."""
+        prefix = f"component.{DOMAIN}.common."
+        texts = await async_get_translations(self.hass, self.hass.config.language, "common", {DOMAIN})
+
+        def text(key):
+            return texts.get(prefix + key, key)
+
+        data["reasons"] = [text(f"reason_{code}") for code in data["reason_codes"]]
+        data["status_reasons"] = [text(f"reason_{code}") for code in data["status_reason_codes"]]
+        data["status_advice"] = text(f"advice_{data['status']}")
+        data["criterion"] = text("criterion")
+        for item in data["input_diagnostics"].values():
+            item["description"] = text(f"check_{item['check']}")
 
     async def _async_update_data(self):
         now = dt_util.utcnow()
@@ -205,12 +237,14 @@ class VindsKollCoordinator(DataUpdateCoordinator):
                 data[f"{key}_{days}d"] = value
         data["unavailable_inputs"] = unavailable
         data["history_status"] = self.history_status
+        data["history_details"] = self.history_details
         data["last_evaluation"] = now.isoformat()
         data["surface_offset"] = None if self.measured else self.offset
         data["duplicate_inputs"] = len(set(self.config[k] for k in KEYS)) != len(KEYS)
         data["input_diagnostics"] = diagnostics
-        data["input_status"] = "Alla källgivare OK" if not unavailable else f"{len(unavailable)} mätvärden har avvikelse"
+        data["input_status"] = "deviation" if unavailable else "ok"
         bounds = uncertainty_bounds(values, self.measured, self.config, self.material)
         data.update(operational_status(data, bounds))
+        await self._async_add_texts(data)
         self.store.async_delay_save(self._storage_payload, 30)
         return data

@@ -7,15 +7,8 @@ from typing import Any
 
 from .model import critical_rh, pressure, saturation_pressure, number
 
-# These labels are actions, not a standardized mould-risk scale.
-STATUS_LABELS = {
-    "urgent": "Kontrollera snarast",
-    "investigate": "Utred",
-    "watch": "Bevaka",
-    "incomplete": "Otillräckliga data",
-    "clear_scenario": "Inga signaler (scenario)",
-    "clear": "Inga signaler",
-}
+# These codes are actions, not a standardized mould-risk scale.
+# Texts and advice live in translations/*.json.
 STATUS_ICONS = {
     "urgent": "mdi:alert-octagon-outline",
     "investigate": "mdi:magnify-scan",
@@ -84,54 +77,48 @@ def operational_status(data: Mapping[str, Any], bounds: Mapping[str, Any] | None
     index, peak = data.get("mold_index"), data.get("peak_mold_index")
     valid_surface = data.get("surface_rh") is not None and data.get("surface_temperature") is not None
     incomplete = not valid_surface or index is None or data.get("missing_hours", 0) > 0
-    scenario = data.get("surface_source") != "mätt"
+    scenario = data.get("surface_source") != "measured"
     reasons = []
     # Strong signals never hidden by a missing comparison sensor or incomplete history.
     if data.get("condensation") is True:
-        reasons.append("Beräknad mättnad vid ytan: kondens eller frost möjlig.")
+        reasons.append("saturation")
     if index is not None and index > 3.0:
-        reasons.append("Aktuellt modellindex överskrider ASHRAE 160-kriteriet M > 3.")
+        reasons.append("index_above_criterion")
     if reasons:
         code = "urgent"
-        advice = "Kontrollera råsponten snarast; vid fukt eller återkommande signaler, utred orsaken."
     elif ((peak is not None and peak > 3.0) or (index is not None and index >= 1.0)):
         code = "investigate"
         if peak is not None and peak > 3.0:
-            reasons.append("Tidigare simulerat index över 3; sjunkande index utesluter inte kvarvarande påväxt.")
+            reasons.append("peak_above_criterion")
         if index is not None and index >= 1.0:
-            reasons.append("Aktuellt modellindex har nått minst 1, modellens första mikroskopiska nivå.")
-        advice = "Inspektera ytorna och följ upp fuktkällor, mätgivare och modellens antaganden."
+            reasons.append("index_at_least_1")
     elif data.get("favorable") is True or (bounds and (bounds["possible_favorable"] or bounds["possible_saturation"])):
         code = "watch"
         if data.get("favorable") is True:
-            reasons.append("Aktuell yt-RF är över den temperaturberoende kritiska RF-nivån.")
+            reasons.append("above_critical_rh")
         if bounds and bounds["possible_favorable"]:
-            reasons.append("Angivna givartoleranser medger tillväxtvillkor.")
+            reasons.append("tolerance_allows_growth")
         if bounds and bounds["possible_saturation"]:
-            reasons.append("Angivna givartoleranser medger kondens eller frost.")
-        advice = "Följ index, timmar med tillväxtvillkor och mätvärden; kontrollera kallaste råspont vid återkommande signal."
+            reasons.append("tolerance_allows_saturation")
     elif incomplete:
         code = "incomplete"
-        reasons.append("Aktuell ytfukt eller en fullständig modellerad tidsserie saknas.")
-        advice = "Kontrollera givarkontroll, historik och modellstart; bygg vidare på användbara data."
+        reasons.append("data_missing")
     elif scenario:
         code = "clear_scenario"
-        reasons.append("Inga riskhöjande signaler i det antagna ytklimatet just nu.")
-        advice = "Fortsätt mäta; använd en separat ytgivare för bättre bedömning."
+        reasons.append("clear_assumed_surface")
     else:
         code = "clear"
-        reasons.append("Ingen av de valda varningssignalerna indikeras i aktuella punktvärden och modellerad tidsserie.")
-        advice = "Fortsätt följa utvecklingen och inspektera vinden regelbundet."
+        reasons.append("clear_measured_surface")
     if incomplete and code != "incomplete":
-        reasons.append("Bedömningen har begränsad historik eller saknat ytklimat.")
+        reasons.append("limited_basis")
     if scenario:
-        reasons.append("Yttemperaturen är ett scenario, inte uppmätt på råsponten.")
+        reasons.append("surface_assumed")
     if bounds is None:
-        reasons.append("Mätosäkerhet är inte beräknad; små marginaler måste tolkas försiktigt.")
+        reasons.append("uncertainty_unknown")
     if data.get("unavailable_inputs"):
-        reasons.append("En eller flera källgivare saknas; se Givarkontroll. Utomhus/bostad jämförs separat.")
+        reasons.append("inputs_unavailable")
     if data.get("duplicate_inputs"):
-        reasons.append("Källgivare har återanvänts; jämförelser kan sakna oberoende mätpunkter.")
-    return {"status": STATUS_LABELS[code], "status_code": code, "status_reasons": reasons,
-            "status_advice": advice, "status_icon": STATUS_ICONS[code],
+        reasons.append("inputs_reused")
+    return {"status": code, "status_reason_codes": reasons,
+            "status_icon": STATUS_ICONS[code],
             "uncertainty_bounds": dict(bounds) if bounds is not None else None}

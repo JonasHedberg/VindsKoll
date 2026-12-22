@@ -5,9 +5,9 @@ cards:
   - type: markdown
     title: VindsKoll
     content: >-
-      ## {{ states('sensor.vindskoll_status') }}
+      ## {{ state_translated('sensor.vindskoll_status') }}
 
-      {{ state_attr('sensor.vindskoll_status', 'rekommendation') or 'Kontrollera statusentiteten.' }}
+      {{ state_attr('sensor.vindskoll_status', 'recommendation') or 'Kontrollera statusentiteten.' }}
   - type: entities
     title: Viktigaste mätvärden
     show_header_toggle: false

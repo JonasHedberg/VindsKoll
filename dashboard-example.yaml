@@ -1,0 +1,47 @@
+# Adjust entity IDs to match Devices & services → VindsKoll → Entities.
+# Add as a manual dashboard card (vertical-stack).
+type: vertical-stack
+cards:
+  - type: markdown
+    title: VindsKoll
+    content: >-
+      ## {{ state_translated('sensor.vindskoll_status') }}
+
+      {{ state_attr('sensor.vindskoll_status', 'recommendation') or 'Check the status entity.' }}
+  - type: entities
+    title: Key readings
+    show_header_toggle: false
+    entities:
+      - entity: sensor.vindskoll_status
+      - entity: sensor.vindskoll_mould_index_vtt
+      - entity: sensor.vindskoll_peak_mould_index_vtt
+      - entity: sensor.vindskoll_rh_margin_to_critical_level
+      - entity: sensor.vindskoll_dew_point_margin
+      - entity: sensor.vindskoll_hours_with_growth_conditions_7_days
+      - entity: sensor.vindskoll_hours_with_growth_conditions_30_days
+      - entity: sensor.vindskoll_sensor_check
+      - entity: sensor.vindskoll_model_data_coverage
+  - type: history-graph
+    title: Surface moisture and critical RH
+    hours_to_show: 48
+    entities:
+      - entity: sensor.vindskoll_roof_sheathing_humidity
+        name: Roof sheathing RH
+      - entity: sensor.vindskoll_critical_rh_vtt
+        name: Critical RH (VTT)
+  - type: history-graph
+    title: Simulated mould index
+    hours_to_show: 168
+    entities:
+      - entity: sensor.vindskoll_mould_index_vtt
+  - type: entities
+    title: Diagnostics
+    entities:
+      - entity: binary_sensor.vindskoll_mould_index_above_3
+      - entity: binary_sensor.vindskoll_growth_conditions_vtt
+      - entity: binary_sensor.vindskoll_condensation_or_frost_risk
+      - entity: sensor.vindskoll_roof_sheathing_temperature
+      - entity: sensor.vindskoll_attic_absolute_humidity
+      - entity: sensor.vindskoll_moisture_excess_attic_vs_outdoors
+      - entity: sensor.vindskoll_data_coverage_30_days
+      - entity: sensor.vindskoll_history_import

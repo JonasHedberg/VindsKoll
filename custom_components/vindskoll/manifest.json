@@ -1,11 +1,14 @@
 {
   "domain": "vindskoll",
   "name": "VindsKoll",
-  "version": "0.3.0",
-  "config_flow": true,
-  "integration_type": "device",
-  "iot_class": "local_polling",
   "after_dependencies": ["recorder"],
+  "categories": ["helpers.calculate_value", "sensors.temperature_humidity"],
+  "codeowners": ["@JonasHedberg"],
+  "config_flow": true,
+  "documentation": "https://github.com/JonasHedberg/VindsKoll",
+  "integration_type": "device",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/JonasHedberg/VindsKoll/issues",
   "requirements": [],
-  "codeowners": []
+  "version": "0.4.0"
 }

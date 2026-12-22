@@ -110,7 +110,7 @@ def climate(values: Mapping[str, float | None], offset: float, measured: bool) -
         out["indoor_rh_at_attic_temperature"] = 100 * vapours["indoor"] / saturation_pressure(values["attic_temperature"])
     t = values.get("attic_temperature")
     surface = values.get("surface_temperature") if measured else (None if t is None else t - offset)
-    out["surface_source"] = "mätt" if measured else "uppskattad"
+    out["surface_source"] = "measured" if measured else "estimated"
     if surface is not None:
         out["surface_temperature"] = surface
     if surface is not None and "attic" in vapours and -45 <= surface <= 60:
@@ -125,7 +125,7 @@ def climate(values: Mapping[str, float | None], offset: float, measured: bool) -
         if dew is not None:
             out["dew_margin"] = surface - dew
         out["condensation"] = vapours["attic"] >= saturation_pressure(surface, ice=surface < 0)
-        out["saturation_type"] = "frost" if surface < 0 else "kondens"
+        out["saturation_type"] = "frost" if surface < 0 else "condensation"
     return out
 
 
@@ -143,12 +143,9 @@ MATERIALS = {
     "medium_resistant": (.072, .097, 1.0, 0.0, 5.0, 1.5),
     "resistant": (.033, .014, 1.0, 0.0, 3.0, 1.0),
 }
-MATERIAL_LABELS = {
-    "very_sensitive": "Mycket känslig (obehandlat trä)",
-    "sensitive": "Känslig (hyvlat trä)",
-    "medium_resistant": "Måttligt motståndskraftig",
-    "resistant": "Motståndskraftig",
-}
+# Codes only; texts live in translations/*.json.
+RISKS = ("index_above_3", "condensation_or_frost", "growth_conditions",
+         "modelled_growth", "incomplete", "no_growth_conditions")
 DECLINE = 0.1  # ASHRAE recommended without material-specific decline tests.
 
 
@@ -269,42 +266,42 @@ def assess(data: Mapping[str, Any], state: Mapping[str, Any],
     incomplete = not has_model or state["missing_hours"] > 0
     reasons = []
     if exceeded:
-        reasons.append("Beräknat mögelindex över 3,00 (ASHRAE 160:s dimensioneringskriterium).")
+        reasons.append("index_above_criterion")
     if data.get("condensation"):
-        reasons.append("Beräknad mättnad vid ytan: kondens eller frost kan uppstå.")
+        reasons.append("saturation")
     if fav:
-        reasons.append("Yt-RF över modellens temperaturberoende kritiska RF.")
+        reasons.append("above_critical_rh")
     elif valid:
-        reasons.append("Aktuellt ytklimat uppfyller inte modellens villkor för tillväxt.")
+        reasons.append("below_growth_conditions")
     else:
-        reasons.append("Aktuellt ytklimat saknas.")
+        reasons.append("surface_climate_missing")
     if incomplete:
-        reasons.append("Ofullständig tidsserie; index gäller endast modellerad exponering.")
-    if data.get("surface_source") == "uppskattad":
-        reasons.append("Yttemperaturen är ett antagande, inte en uppmätt yttemperatur.")
+        reasons.append("incomplete_series")
+    if data.get("surface_source") == "estimated":
+        reasons.append("surface_assumed")
     if exceeded:
-        risk = "Index över 3"
+        risk = "index_above_3"
     elif data.get("condensation"):
-        risk = "Kondens- eller frostrisk"
+        risk = "condensation_or_frost"
     elif fav:
-        risk = "Tillväxtförhållanden"
+        risk = "growth_conditions"
     elif index is not None and index >= 1:
-        risk = "Modellerad mikrobiell tillväxt"
+        risk = "modelled_growth"
     elif not valid or incomplete:
-        risk = "Ofullständig bedömning"
+        risk = "incomplete"
     else:
-        risk = "Ej tillväxtvillkor just nu"
-    return {"risk":risk, "reasons":reasons, "critical_rh":crit,
+        risk = "no_growth_conditions"
+    return {"risk":risk, "reason_codes":reasons, "critical_rh":crit,
             "rh_margin":crit-rh if valid else None, "favorable":fav,
             "mold_index":index, "peak_mold_index":state["peak"] if has_model else None,
             "criterion_exceeded":exceeded,
-            "criterion_assessable":bool(has_model and not incomplete and data.get("surface_source") == "mätt"),
+            "criterion_assessable":bool(has_model and not incomplete and data.get("surface_source") == "measured"),
             "model_coverage":coverage, "model_start":state["start"],
             "valid_hours":state["valid_hours"], "missing_hours":state["missing_hours"],
             "model_statistics_hours":state["statistics_hours"],
             "model_history_hours":state["history_hours"],
             "model_live_hours":state["live_hours"],
-            "material":MATERIAL_LABELS[material], "history_complete":not incomplete}
+            "material":material, "history_complete":not incomplete}
 
 def prune(samples: dict[int, Sample], timestamp: float) -> None:
     end = slot(timestamp)

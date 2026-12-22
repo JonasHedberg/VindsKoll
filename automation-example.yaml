@@ -1,0 +1,15 @@
+# Change the entity ID to match your installation before enabling this automation.
+# The state value is a language-neutral code: urgent = "Inspect promptly".
+alias: VindsKoll – inspect the attic promptly
+description: Local notification at the highest action status.
+triggers:
+  - trigger: state
+    entity_id: sensor.vindskoll_status
+    to: "urgent"
+actions:
+  - action: persistent_notification.create
+    data:
+      title: "VindsKoll: Inspect promptly"
+      message: "{{ state_attr('sensor.vindskoll_status', 'recommendation') or 'Check the roof sheathing and the VindsKoll readings.' }}"
+      notification_id: vindskoll_status
+mode: single

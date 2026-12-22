@@ -3,15 +3,11 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.helpers.device_registry import DeviceInfo
 from .const import DOMAIN
 
-NAMES = {
-    "condensation": "Kondens- eller frostrisk",
-    "favorable": "Tillväxtförhållanden VTT",
-    "criterion_exceeded": "Mögelindex över 3",
-}
+KEYS = ("condensation", "favorable", "criterion_exceeded")
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
-    async_add_entities(VindsKollBinary(entry.runtime_data, entry.entry_id, key) for key in NAMES)
+    async_add_entities(VindsKollBinary(entry.runtime_data, entry.entry_id, key) for key in KEYS)
 
 
 class VindsKollBinary(CoordinatorEntity, BinarySensorEntity):
@@ -22,9 +18,9 @@ class VindsKollBinary(CoordinatorEntity, BinarySensorEntity):
         super().__init__(coordinator)
         self.key = key
         self._attr_unique_id = f"{entry_id}_{key}"
-        self._attr_name = NAMES[key]
+        self._attr_translation_key = key
         self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, entry_id)}, name="VindsKoll", manufacturer="VindsKoll", model="Kallvindsanalys")
+            identifiers={(DOMAIN, entry_id)}, name="VindsKoll", manufacturer="VindsKoll", model="ASHRAE 160 / VTT")
 
     @property
     def is_on(self):

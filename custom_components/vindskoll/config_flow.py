@@ -4,7 +4,7 @@ import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.helpers import selector
 from .const import DOMAIN, DEFAULT_OFFSET, DEFAULT_MAX_AGE
-from .model import KEYS, MATERIAL_LABELS, sensor_role_errors
+from .model import KEYS, MATERIALS, sensor_role_errors
 
 
 def schema():
@@ -17,8 +17,8 @@ def schema():
     fields[vol.Required("max_age", default=DEFAULT_MAX_AGE)] = selector.NumberSelector(
         selector.NumberSelectorConfig(min=1, max=168, step=1, mode=selector.NumberSelectorMode.BOX, unit_of_measurement="h"))
     fields[vol.Required("material", default="very_sensitive")] = selector.SelectSelector(
-        selector.SelectSelectorConfig(options=[selector.SelectOptionDict(value=k, label=v)
-            for k, v in MATERIAL_LABELS.items()], mode=selector.SelectSelectorMode.DROPDOWN))
+        selector.SelectSelectorConfig(options=list(MATERIALS), translation_key="material",
+                                      mode=selector.SelectSelectorMode.DROPDOWN))
     # Optional manufacturer-specified absolute tolerances, no invented defaults.
     for key, maximum, unit in (
         ("tolerance_attic_temperature", 5, "°C"),

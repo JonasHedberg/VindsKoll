@@ -64,5 +64,727 @@
       "incorrect_unit": "Fel enhet. Välj temperaturgivare för temperatur och en procentgivare för RF.",
       "mixed_measurements": "En enhetslös sensor kan inte representera både temperatur och RF. Välj separata entiteter."
     }
+  },
+  "selector": {
+    "material": {
+      "options": {
+        "very_sensitive": "Mycket känslig (obehandlat trä)",
+        "sensitive": "Känslig (hyvlat trä)",
+        "medium_resistant": "Måttligt motståndskraftig",
+        "resistant": "Motståndskraftig"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "condensation": {
+        "name": "Kondens- eller frostrisk"
+      },
+      "favorable": {
+        "name": "Tillväxtförhållanden VTT"
+      },
+      "criterion_exceeded": {
+        "name": "Mögelindex över 3"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "urgent": "Kontrollera snarast",
+          "investigate": "Utred",
+          "watch": "Bevaka",
+          "incomplete": "Otillräckliga data",
+          "clear_scenario": "Inga signaler (scenario)",
+          "clear": "Inga signaler"
+        },
+        "state_attributes": {
+          "recommendation": {
+            "name": "Rekommendation"
+          },
+          "reasons": {
+            "name": "Orsaker"
+          },
+          "reason_codes": {
+            "name": "Orsakskoder"
+          },
+          "mold_index": {
+            "name": "Mögelindex VTT"
+          },
+          "peak_mold_index": {
+            "name": "Högsta mögelindex VTT"
+          },
+          "critical_rh": {
+            "name": "Kritisk RF"
+          },
+          "surface_rh": {
+            "name": "Råspont RF"
+          },
+          "rh_margin": {
+            "name": "RF-marginal (procentenheter)"
+          },
+          "dew_margin": {
+            "name": "Dagg-/frostmarginal (°C)"
+          },
+          "favorable_hours_7d": {
+            "name": "Timmar med tillväxtvillkor 7 dagar"
+          },
+          "favorable_hours_30d": {
+            "name": "Timmar med tillväxtvillkor 30 dagar"
+          },
+          "model_coverage": {
+            "name": "Modellens datatäckning (%)"
+          },
+          "valid_hours": {
+            "name": "Giltiga modelltimmar"
+          },
+          "missing_hours": {
+            "name": "Saknade modelltimmar"
+          },
+          "surface_source": {
+            "name": "Råspontens temperaturkälla",
+            "state": {
+              "measured": "Uppmätt",
+              "estimated": "Uppskattad"
+            }
+          },
+          "surface_offset": {
+            "name": "Antagen temperaturskillnad (°C)"
+          },
+          "material": {
+            "name": "Materialklass",
+            "state": {
+              "very_sensitive": "Mycket känslig (obehandlat trä)",
+              "sensitive": "Känslig (hyvlat trä)",
+              "medium_resistant": "Måttligt motståndskraftig",
+              "resistant": "Motståndskraftig"
+            }
+          },
+          "uncertainty_bounds": {
+            "name": "Toleransintervall"
+          },
+          "unavailable_inputs": {
+            "name": "Saknade eller inaktuella givare"
+          },
+          "model": {
+            "name": "Modell"
+          }
+        }
+      },
+      "input_status": {
+        "name": "Givarkontroll",
+        "state": {
+          "ok": "Alla källgivare OK",
+          "deviation": "Mätvärden har avvikelse"
+        },
+        "state_attributes": {
+          "inputs": {
+            "name": "Källgivare"
+          },
+          "deviation_count": {
+            "name": "Antal avvikande mätvärden"
+          },
+          "unavailable_inputs": {
+            "name": "Saknade eller inaktuella givare"
+          }
+        }
+      },
+      "risk": {
+        "name": "Riskbedömning",
+        "state": {
+          "index_above_3": "Index över 3",
+          "condensation_or_frost": "Kondens- eller frostrisk",
+          "growth_conditions": "Tillväxtförhållanden",
+          "modelled_growth": "Modellerad mikrobiell tillväxt",
+          "incomplete": "Ofullständig bedömning",
+          "no_growth_conditions": "Ej tillväxtvillkor just nu"
+        },
+        "state_attributes": {
+          "reasons": {
+            "name": "Orsaker"
+          },
+          "reason_codes": {
+            "name": "Orsakskoder"
+          },
+          "model": {
+            "name": "Modell"
+          },
+          "material": {
+            "name": "Materialklass",
+            "state": {
+              "very_sensitive": "Mycket känslig (obehandlat trä)",
+              "sensitive": "Känslig (hyvlat trä)",
+              "medium_resistant": "Måttligt motståndskraftig",
+              "resistant": "Motståndskraftig"
+            }
+          },
+          "k3": {
+            "name": "k3"
+          },
+          "model_start_utc": {
+            "name": "Modellstart (UTC)"
+          },
+          "initial_index": {
+            "name": "Initialt index"
+          },
+          "valid_hours": {
+            "name": "Giltiga modelltimmar"
+          },
+          "missing_hours": {
+            "name": "Saknade modelltimmar"
+          },
+          "model_coverage": {
+            "name": "Modellens datatäckning (%)"
+          },
+          "statistics_hours": {
+            "name": "Timmar från importerade timmedel"
+          },
+          "state_history_hours": {
+            "name": "Timmar från tillståndshistorik"
+          },
+          "live_hours": {
+            "name": "Timmar från egna mätningar"
+          },
+          "surface_source": {
+            "name": "Råspontens temperaturkälla",
+            "state": {
+              "measured": "Uppmätt",
+              "estimated": "Uppskattad"
+            }
+          },
+          "surface_offset": {
+            "name": "Antagen temperaturskillnad (°C)"
+          },
+          "reused_inputs": {
+            "name": "Återanvända givare"
+          },
+          "unavailable_inputs": {
+            "name": "Saknade eller inaktuella givare"
+          },
+          "history_status": {
+            "name": "Historikimport",
+            "state": {
+              "statistics_and_states": "Timmedel och tillståndshistorik",
+              "statistics": "Timmedel",
+              "states": "Tillståndshistorik",
+              "nothing_new": "Ingen ny historik",
+              "recorder_missing": "Recorder saknas; egen historik samlas",
+              "failed": "Import misslyckades; egen historik samlas"
+            }
+          },
+          "criterion": {
+            "name": "Kriterium"
+          }
+        }
+      },
+      "mold_index": {
+        "name": "Mögelindex VTT",
+        "state_attributes": {
+          "reasons": {
+            "name": "Orsaker"
+          },
+          "reason_codes": {
+            "name": "Orsakskoder"
+          },
+          "model": {
+            "name": "Modell"
+          },
+          "material": {
+            "name": "Materialklass",
+            "state": {
+              "very_sensitive": "Mycket känslig (obehandlat trä)",
+              "sensitive": "Känslig (hyvlat trä)",
+              "medium_resistant": "Måttligt motståndskraftig",
+              "resistant": "Motståndskraftig"
+            }
+          },
+          "k3": {
+            "name": "k3"
+          },
+          "model_start_utc": {
+            "name": "Modellstart (UTC)"
+          },
+          "initial_index": {
+            "name": "Initialt index"
+          },
+          "valid_hours": {
+            "name": "Giltiga modelltimmar"
+          },
+          "missing_hours": {
+            "name": "Saknade modelltimmar"
+          },
+          "model_coverage": {
+            "name": "Modellens datatäckning (%)"
+          },
+          "statistics_hours": {
+            "name": "Timmar från importerade timmedel"
+          },
+          "state_history_hours": {
+            "name": "Timmar från tillståndshistorik"
+          },
+          "live_hours": {
+            "name": "Timmar från egna mätningar"
+          },
+          "surface_source": {
+            "name": "Råspontens temperaturkälla",
+            "state": {
+              "measured": "Uppmätt",
+              "estimated": "Uppskattad"
+            }
+          },
+          "surface_offset": {
+            "name": "Antagen temperaturskillnad (°C)"
+          },
+          "reused_inputs": {
+            "name": "Återanvända givare"
+          },
+          "unavailable_inputs": {
+            "name": "Saknade eller inaktuella givare"
+          },
+          "history_status": {
+            "name": "Historikimport",
+            "state": {
+              "statistics_and_states": "Timmedel och tillståndshistorik",
+              "statistics": "Timmedel",
+              "states": "Tillståndshistorik",
+              "nothing_new": "Ingen ny historik",
+              "recorder_missing": "Recorder saknas; egen historik samlas",
+              "failed": "Import misslyckades; egen historik samlas"
+            }
+          },
+          "criterion": {
+            "name": "Kriterium"
+          }
+        }
+      },
+      "peak_mold_index": {
+        "name": "Högsta mögelindex VTT",
+        "state_attributes": {
+          "reasons": {
+            "name": "Orsaker"
+          },
+          "reason_codes": {
+            "name": "Orsakskoder"
+          },
+          "model": {
+            "name": "Modell"
+          },
+          "material": {
+            "name": "Materialklass",
+            "state": {
+              "very_sensitive": "Mycket känslig (obehandlat trä)",
+              "sensitive": "Känslig (hyvlat trä)",
+              "medium_resistant": "Måttligt motståndskraftig",
+              "resistant": "Motståndskraftig"
+            }
+          },
+          "k3": {
+            "name": "k3"
+          },
+          "model_start_utc": {
+            "name": "Modellstart (UTC)"
+          },
+          "initial_index": {
+            "name": "Initialt index"
+          },
+          "valid_hours": {
+            "name": "Giltiga modelltimmar"
+          },
+          "missing_hours": {
+            "name": "Saknade modelltimmar"
+          },
+          "model_coverage": {
+            "name": "Modellens datatäckning (%)"
+          },
+          "statistics_hours": {
+            "name": "Timmar från importerade timmedel"
+          },
+          "state_history_hours": {
+            "name": "Timmar från tillståndshistorik"
+          },
+          "live_hours": {
+            "name": "Timmar från egna mätningar"
+          },
+          "surface_source": {
+            "name": "Råspontens temperaturkälla",
+            "state": {
+              "measured": "Uppmätt",
+              "estimated": "Uppskattad"
+            }
+          },
+          "surface_offset": {
+            "name": "Antagen temperaturskillnad (°C)"
+          },
+          "reused_inputs": {
+            "name": "Återanvända givare"
+          },
+          "unavailable_inputs": {
+            "name": "Saknade eller inaktuella givare"
+          },
+          "history_status": {
+            "name": "Historikimport",
+            "state": {
+              "statistics_and_states": "Timmedel och tillståndshistorik",
+              "statistics": "Timmedel",
+              "states": "Tillståndshistorik",
+              "nothing_new": "Ingen ny historik",
+              "recorder_missing": "Recorder saknas; egen historik samlas",
+              "failed": "Import misslyckades; egen historik samlas"
+            }
+          },
+          "criterion": {
+            "name": "Kriterium"
+          }
+        }
+      },
+      "critical_rh": {
+        "name": "Kritisk RF VTT",
+        "state_attributes": {
+          "surface_source": {
+            "name": "Råspontens temperaturkälla",
+            "state": {
+              "measured": "Uppmätt",
+              "estimated": "Uppskattad"
+            }
+          },
+          "surface_offset": {
+            "name": "Antagen temperaturskillnad (°C)"
+          }
+        }
+      },
+      "rh_margin": {
+        "name": "RF marginal till kritisk nivå",
+        "state_attributes": {
+          "surface_source": {
+            "name": "Råspontens temperaturkälla",
+            "state": {
+              "measured": "Uppmätt",
+              "estimated": "Uppskattad"
+            }
+          },
+          "surface_offset": {
+            "name": "Antagen temperaturskillnad (°C)"
+          }
+        }
+      },
+      "model_coverage": {
+        "name": "Modellens datatäckning"
+      },
+      "surface_temperature": {
+        "name": "Råspont temperatur",
+        "state_attributes": {
+          "surface_source": {
+            "name": "Råspontens temperaturkälla",
+            "state": {
+              "measured": "Uppmätt",
+              "estimated": "Uppskattad"
+            }
+          },
+          "surface_offset": {
+            "name": "Antagen temperaturskillnad (°C)"
+          }
+        }
+      },
+      "surface_rh": {
+        "name": "Råspont luftfuktighet",
+        "state_attributes": {
+          "surface_source": {
+            "name": "Råspontens temperaturkälla",
+            "state": {
+              "measured": "Uppmätt",
+              "estimated": "Uppskattad"
+            }
+          },
+          "surface_offset": {
+            "name": "Antagen temperaturskillnad (°C)"
+          }
+        }
+      },
+      "dew_margin": {
+        "name": "Daggpunktsmarginal",
+        "state_attributes": {
+          "surface_source": {
+            "name": "Råspontens temperaturkälla",
+            "state": {
+              "measured": "Uppmätt",
+              "estimated": "Uppskattad"
+            }
+          },
+          "surface_offset": {
+            "name": "Antagen temperaturskillnad (°C)"
+          }
+        }
+      },
+      "moisture_excess": {
+        "name": "Fukttillskott vind mot ute"
+      },
+      "outdoor_rh_at_attic_temperature": {
+        "name": "Uteluft vid vindens temperatur"
+      },
+      "indoor_rh_at_attic_temperature": {
+        "name": "Bostadsluft vid vindens temperatur"
+      },
+      "history_status": {
+        "name": "Historikimport",
+        "state": {
+          "statistics_and_states": "Timmedel och tillståndshistorik",
+          "statistics": "Timmedel",
+          "states": "Tillståndshistorik",
+          "nothing_new": "Ingen ny historik",
+          "recorder_missing": "Recorder saknas; egen historik samlas",
+          "failed": "Import misslyckades; egen historik samlas"
+        },
+        "state_attributes": {
+          "statistics_import": {
+            "name": "Timmedel",
+            "state": {
+              "imported": "Importerad",
+              "no_match": "Inga matchande timmedel",
+              "nothing_new": "Inga nya mätpunkter",
+              "unavailable": "Ej tillgänglig"
+            }
+          },
+          "states_import": {
+            "name": "Tillståndshistorik",
+            "state": {
+              "imported": "Importerad",
+              "no_match": "Inga matchande timmedel",
+              "nothing_new": "Inga nya mätpunkter",
+              "unavailable": "Ej tillgänglig"
+            }
+          }
+        }
+      },
+      "outdoor_absolute_humidity": {
+        "name": "Utomhus absolut luftfuktighet"
+      },
+      "outdoor_dew_point": {
+        "name": "Utomhus daggpunkt"
+      },
+      "attic_absolute_humidity": {
+        "name": "Vind absolut luftfuktighet"
+      },
+      "attic_dew_point": {
+        "name": "Vind daggpunkt"
+      },
+      "indoor_absolute_humidity": {
+        "name": "Bostad absolut luftfuktighet"
+      },
+      "indoor_dew_point": {
+        "name": "Bostad daggpunkt"
+      },
+      "coverage_1d": {
+        "name": "Datatäckning 24 h",
+        "state_attributes": {
+          "coverage": {
+            "name": "Datatäckning (%)"
+          },
+          "observed_hours": {
+            "name": "Observerade timmar"
+          },
+          "statistics_hours": {
+            "name": "Timmar från importerade timmedel"
+          },
+          "state_history_hours": {
+            "name": "Timmar från tillståndshistorik"
+          },
+          "live_hours": {
+            "name": "Timmar från egna mätningar"
+          }
+        }
+      },
+      "favorable_hours_1d": {
+        "name": "Timmar med tillväxtvillkor 24 h",
+        "state_attributes": {
+          "coverage": {
+            "name": "Datatäckning (%)"
+          },
+          "observed_hours": {
+            "name": "Observerade timmar"
+          },
+          "statistics_hours": {
+            "name": "Timmar från importerade timmedel"
+          },
+          "state_history_hours": {
+            "name": "Timmar från tillståndshistorik"
+          },
+          "live_hours": {
+            "name": "Timmar från egna mätningar"
+          }
+        }
+      },
+      "saturated_hours_1d": {
+        "name": "Vattenmättad yta 24 h",
+        "state_attributes": {
+          "coverage": {
+            "name": "Datatäckning (%)"
+          },
+          "observed_hours": {
+            "name": "Observerade timmar"
+          },
+          "statistics_hours": {
+            "name": "Timmar från importerade timmedel"
+          },
+          "state_history_hours": {
+            "name": "Timmar från tillståndshistorik"
+          },
+          "live_hours": {
+            "name": "Timmar från egna mätningar"
+          }
+        }
+      },
+      "coverage_7d": {
+        "name": "Datatäckning 7 dagar",
+        "state_attributes": {
+          "coverage": {
+            "name": "Datatäckning (%)"
+          },
+          "observed_hours": {
+            "name": "Observerade timmar"
+          },
+          "statistics_hours": {
+            "name": "Timmar från importerade timmedel"
+          },
+          "state_history_hours": {
+            "name": "Timmar från tillståndshistorik"
+          },
+          "live_hours": {
+            "name": "Timmar från egna mätningar"
+          }
+        }
+      },
+      "favorable_hours_7d": {
+        "name": "Timmar med tillväxtvillkor 7 dagar",
+        "state_attributes": {
+          "coverage": {
+            "name": "Datatäckning (%)"
+          },
+          "observed_hours": {
+            "name": "Observerade timmar"
+          },
+          "statistics_hours": {
+            "name": "Timmar från importerade timmedel"
+          },
+          "state_history_hours": {
+            "name": "Timmar från tillståndshistorik"
+          },
+          "live_hours": {
+            "name": "Timmar från egna mätningar"
+          }
+        }
+      },
+      "saturated_hours_7d": {
+        "name": "Vattenmättad yta 7 dagar",
+        "state_attributes": {
+          "coverage": {
+            "name": "Datatäckning (%)"
+          },
+          "observed_hours": {
+            "name": "Observerade timmar"
+          },
+          "statistics_hours": {
+            "name": "Timmar från importerade timmedel"
+          },
+          "state_history_hours": {
+            "name": "Timmar från tillståndshistorik"
+          },
+          "live_hours": {
+            "name": "Timmar från egna mätningar"
+          }
+        }
+      },
+      "coverage_30d": {
+        "name": "Datatäckning 30 dagar",
+        "state_attributes": {
+          "coverage": {
+            "name": "Datatäckning (%)"
+          },
+          "observed_hours": {
+            "name": "Observerade timmar"
+          },
+          "statistics_hours": {
+            "name": "Timmar från importerade timmedel"
+          },
+          "state_history_hours": {
+            "name": "Timmar från tillståndshistorik"
+          },
+          "live_hours": {
+            "name": "Timmar från egna mätningar"
+          }
+        }
+      },
+      "favorable_hours_30d": {
+        "name": "Timmar med tillväxtvillkor 30 dagar",
+        "state_attributes": {
+          "coverage": {
+            "name": "Datatäckning (%)"
+          },
+          "observed_hours": {
+            "name": "Observerade timmar"
+          },
+          "statistics_hours": {
+            "name": "Timmar från importerade timmedel"
+          },
+          "state_history_hours": {
+            "name": "Timmar från tillståndshistorik"
+          },
+          "live_hours": {
+            "name": "Timmar från egna mätningar"
+          }
+        }
+      },
+      "saturated_hours_30d": {
+        "name": "Vattenmättad yta 30 dagar",
+        "state_attributes": {
+          "coverage": {
+            "name": "Datatäckning (%)"
+          },
+          "observed_hours": {
+            "name": "Observerade timmar"
+          },
+          "statistics_hours": {
+            "name": "Timmar från importerade timmedel"
+          },
+          "state_history_hours": {
+            "name": "Timmar från tillståndshistorik"
+          },
+          "live_hours": {
+            "name": "Timmar från egna mätningar"
+          }
+        }
+      }
+    }
+  },
+  "common": {
+    "criterion": "M > 3 överskrider dimensioneringskriteriet, ingen besiktningsdiagnos.",
+    "reason_index_above_criterion": "Aktuellt mögelindex överskrider ASHRAE 160:s dimensioneringskriterium (M > 3).",
+    "reason_saturation": "Beräknad mättnad vid ytan: kondens eller frost möjlig.",
+    "reason_above_critical_rh": "Yt-RF är över modellens temperaturberoende kritiska RF.",
+    "reason_below_growth_conditions": "Aktuellt ytklimat uppfyller inte modellens villkor för tillväxt.",
+    "reason_surface_climate_missing": "Aktuellt ytklimat saknas.",
+    "reason_incomplete_series": "Ofullständig tidsserie; index gäller endast modellerad exponering.",
+    "reason_surface_assumed": "Yttemperaturen är ett antagande, inte uppmätt på råsponten.",
+    "reason_peak_above_criterion": "Tidigare modellerat index över 3; sjunkande index utesluter inte kvarvarande påväxt.",
+    "reason_index_at_least_1": "Aktuellt modellindex har nått minst 1, modellens första mikroskopiska nivå.",
+    "reason_tolerance_allows_growth": "Angivna givartoleranser medger tillväxtvillkor.",
+    "reason_tolerance_allows_saturation": "Angivna givartoleranser medger kondens eller frost.",
+    "reason_data_missing": "Aktuell ytfukt eller en fullständig modellerad tidsserie saknas.",
+    "reason_clear_assumed_surface": "Inga riskhöjande signaler i det antagna ytklimatet just nu.",
+    "reason_clear_measured_surface": "Ingen av varningssignalerna indikeras i aktuella värden och modellerad tidsserie.",
+    "reason_limited_basis": "Bedömningen har begränsad historik eller saknat ytklimat.",
+    "reason_uncertainty_unknown": "Mätosäkerhet är inte beräknad; små marginaler måste tolkas försiktigt.",
+    "reason_inputs_unavailable": "En eller flera källgivare saknas; se Givarkontroll. Utomhus/bostad jämförs separat.",
+    "reason_inputs_reused": "Källgivare har återanvänts; jämförelser kan sakna oberoende mätpunkter.",
+    "advice_urgent": "Kontrollera råsponten snarast; vid fukt eller återkommande signaler, utred orsaken.",
+    "advice_investigate": "Inspektera ytorna och följ upp fuktkällor, mätgivare och modellens antaganden.",
+    "advice_watch": "Följ index, timmar med tillväxtvillkor och mätvärden; kontrollera kallaste råspont vid återkommande signal.",
+    "advice_incomplete": "Kontrollera givarkontroll, historik och modellstart; bygg vidare på användbara data.",
+    "advice_clear_scenario": "Fortsätt mäta; använd en separat ytgivare för bättre bedömning.",
+    "advice_clear": "Fortsätt följa utvecklingen och inspektera vinden regelbundet.",
+    "check_ok": "OK",
+    "check_missing": "Entiteten saknas",
+    "check_unavailable": "Givaren rapporterar okänt eller otillgängligt",
+    "check_too_old": "Värdet är äldre än inställd maxålder",
+    "check_invalid": "Ogiltigt tal, enhet eller mätområde"
   }
 }

@@ -1,14 +1,15 @@
 # Byt entitets-ID innan du aktiverar denna automation.
+# Tillståndet är en språkneutral kod: urgent = "Kontrollera snarast".
 alias: VindsKoll – kontrollera vinden snarast
 description: Lokal notis vid den högsta åtgärdsstatusen.
 triggers:
   - trigger: state
     entity_id: sensor.vindskoll_status
-    to: "Kontrollera snarast"
+    to: "urgent"
 actions:
   - action: persistent_notification.create
     data:
       title: "VindsKoll: Kontrollera snarast"
-      message: "{{ state_attr('sensor.vindskoll_status', 'rekommendation') or 'Kontrollera råsponten och VindsKolls mätdata.' }}"
+      message: "{{ state_attr('sensor.vindskoll_status', 'recommendation') or 'Kontrollera råsponten och VindsKolls mätdata.' }}"
       notification_id: vindskoll_status
 mode: single

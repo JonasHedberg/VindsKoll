@@ -250,6 +250,18 @@ def summarize(samples: Mapping[int, Sample], now: float, days: int,
     }
 
 
+def recent_coverage(samples: Mapping[int, Sample], now: float, model_start: int | None) -> float | None:
+    """Observed share (%) of the last 30 days, or since the model started if later."""
+    if model_start is None:
+        return None
+    end = slot(now)
+    start = max(end - SLOTS * STEP, int(model_start))
+    expected = (end - start) // STEP
+    if expected <= 0:
+        return None
+    return 100 * sum(start <= k < end for k in samples) / expected
+
+
 def assess(data: Mapping[str, Any], state: Mapping[str, Any],
            summaries: Mapping[int, dict[str, Any]], material: str = "very_sensitive") -> dict[str, Any]:
     """Separate scientific criterion, present conditions and data quality."""

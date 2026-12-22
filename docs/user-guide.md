@@ -121,7 +121,7 @@ The recommended main entity is **VindsKoll Status** (normally `sensor.vindskoll_
 | **Inspect promptly** | `urgent` | Calculated saturation at the surface (condensation/frost possible) or current mould index M > 3. |
 | **Investigate** | `investigate` | Current M ≥ 1 or historical peak M > 3. |
 | **Watch** | `watch` | Growth conditions now, or the specified sensor tolerances allow for growth or saturation. |
-| **Insufficient data** | `incomplete` | The surface climate/index is missing or the model time series has gaps, and no higher warning signal is active. |
+| **Insufficient data** | `incomplete` | The surface climate/index is missing, or the model time series has gaps and the data coverage is below 95% for the last 30 days, and no higher warning signal is active. |
 | **No signals (scenario)** | `clear_scenario` | No warning signal, but the surface temperature is estimated. |
 | **No signals** | `clear` | No warning signal in the model and the surface temperature is measured. |
 
@@ -148,6 +148,8 @@ A positive RH margin does not guarantee that the wood surface is undamaged. The 
 Current values are normally updated every five minutes. History is stored as valid quarter-hour observations, and the VTT model is calculated for complete hours. On first start, the integration tries to import up to 365 days of available Recorder statistics, supplemented with state history for the last seven days.
 
 Imported hourly means are approximations and may miss short extremes. The model index starts from 0 at the first usable hour; a house may already have earlier growth. Data gaps are reported and are not treated as dry periods.
+
+A few missing hours, or older gaps, do not affect the status. It becomes **Insufficient data** only when less than 95% of the last 30 days has readings, or of the time since the model started if that is shorter. The limit is a practical trade-off and does not come from ASHRAE 160. All missing hours since the model started are shown in the attributes of the status.
 
 The data coverage for 24 h, 7 and 30 days refers to observations within each rolling window. The model data coverage refers to valid hours since the model started. A data coverage of 100% does not mean that the sensors are correctly placed or calibrated, or that all outdoor and indoor values are available.
 

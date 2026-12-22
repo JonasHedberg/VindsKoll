@@ -17,7 +17,7 @@ from .status import operational_status, uncertainty_bounds, TOLERANCE_KEYS
 from .model import (
     DAYS, STEP, KEYS, TEMPERATURE_KEYS, MODEL_VERSION, INITIAL_HISTORY_DAYS,
     advance_model, fresh_model, MATERIALS,
-    assess, climate, import_hourly, normalize, prune, sample_from, slot, summarize,
+    assess, climate, import_hourly, normalize, prune, recent_coverage, sample_from, slot, summarize,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -231,6 +231,7 @@ class VindsKollCoordinator(DataUpdateCoordinator):
         advance_model(self.model, self.samples, now.timestamp(), self.material)
         prune(self.samples, now.timestamp())
         summary = {days: summarize(self.samples, now.timestamp(), days, self.material) for days in (1, 7, 30)}
+        data["recent_coverage"] = recent_coverage(self.samples, now.timestamp(), self.model["start"])
         data.update(assess(data, self.model, summary, self.material))
         for days, metrics in summary.items():
             for key, value in metrics.items():
